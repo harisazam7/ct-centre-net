@@ -5,13 +5,17 @@ double edges and arc artifacts. Classical calibration reconstructs the scan for 
 candidate centres and picks the sharpest image. **CentreNet** instead estimates the centre
 error **directly from a single reconstruction** with a small convolutional neural network.
 
-| Method | Mean absolute error | Time per image |
+| Method | Mean absolute error (same 60 test cases) | Time per image |
 |---|---|---|
-| Classical sharpness search (41 candidates, 0.25 px grid) | 0.35 px | ~1.3 s |
-| **CentreNet (CNN)** | **0.19 px** | **~8 ms** |
+| Classical sharpness search (41 candidates, 0.25 px grid) | 0.354 px | 529 ms (CPU) |
+| **CentreNet (CNN)** | **0.098 px** (0.128 px on all 400 test cases) | **0.37 ms** (Apple GPU, batched) |
 
-*Results from a reference run (CPU, 1500 training images, 12 epochs, synthetic test set of
-400 images, shifts within ±4 px). Re-run `train.py` and `evaluate.ipynb` to reproduce.*
+*Results on a MacBook Air (Apple M5): 3000 training images, 25 epochs, 92 s training on the
+Apple GPU (MPS); final validation MAE 0.141 px. Synthetic test set of 400 images with centre
+shifts within ±4 px; the classical search was run on the first 60 of them. Timings are not
+like-for-like (batched GPU inference vs. CPU reconstructions), but the classical method needs
+41 reconstructions per image while the CNN needs none beyond the input.
+Re-run `train.py` and `evaluate.ipynb` to reproduce.*
 
 ## How it works
 * **Data:** random ellipse phantoms → parallel-beam sinograms (180 angles, 128 detector pixels,
