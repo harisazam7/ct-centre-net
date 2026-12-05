@@ -1,5 +1,7 @@
 # CentreNet – detecting CT rotation-centre errors with a CNN
 
+![CI](https://github.com/harisazam7/ct-centre-net/actions/workflows/ci.yml/badge.svg)
+
 In computed tomography (CT), a wrong rotation-axis position makes the reconstruction show
 double edges and arc artifacts. Classical calibration reconstructs the scan for many
 candidate centres and picks the sharpest image. **CentreNet** instead estimates the centre
